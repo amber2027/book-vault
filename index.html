@@ -3,400 +3,436 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Book Vault | My Personal Library</title>
+<title>Book Vault</title>
 <style>
 :root {
-  --sage:#dce9df;
-  --dark-sage:#718b78;
-  --pink:#f4dce5;
-  --cream:#faf7f1;
-  --text:#46564c;
-  --white:#fff;
+  --sage:#879b83;
+  --dark:#405344;
+  --pink:#e9c5ce;
+  --cream:#fffaf2;
+  --white:#ffffff;
+  --text:#38443b;
 }
-* {box-sizing:border-box}
+* { box-sizing:border-box; }
 body {
   margin:0;
-  font-family:Arial,sans-serif;
+  font-family:Georgia,serif;
   background:var(--cream);
   color:var(--text);
 }
 header {
   background:var(--sage);
+  color:white;
   text-align:center;
   padding:35px 15px;
 }
-header h1 {
-  margin:0;
-  font-family:Georgia,serif;
-  font-size:36px;
-}
-header p {margin-bottom:0}
-.container {
+header h1 { margin:0; font-size:2.5rem; }
+header p { margin:10px 0 0; }
+main {
   max-width:1050px;
-  margin:auto;
-  padding:25px 16px;
+  margin:25px auto;
+  padding:0 16px 40px;
 }
-.card {
-  background:var(--white);
-  padding:22px;
-  border-radius:18px;
-  margin-bottom:22px;
-  box-shadow:0 3px 12px #00000008;
-}
-h2 {
-  font-family:Georgia,serif;
-  margin-top:0;
-}
-input,select {
-  width:100%;
-  padding:12px;
-  margin:7px 0 14px;
-  border:1px solid #d8dfd8;
-  border-radius:9px;
-  background:#fff;
-  color:var(--text);
-  font-size:15px;
-}
-button {
-  background:var(--dark-sage);
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:11px 16px;
-  cursor:pointer;
-  margin:3px;
-  font-size:14px;
-}
-button:hover {opacity:.85}
 .stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
+  display:flex;
   gap:12px;
-  margin-bottom:22px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
 }
 .stat {
-  background:var(--pink);
-  padding:18px 8px;
-  border-radius:14px;
+  flex:1;
+  min-width:120px;
+  background:white;
+  border-radius:12px;
+  padding:15px;
   text-align:center;
 }
 .stat strong {
   display:block;
-  font-size:25px;
+  font-size:1.5rem;
+  color:var(--dark);
 }
-.stat span {font-size:13px}
+.controls {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+input,select,textarea {
+  padding:12px;
+  border:1px solid #c8d1c4;
+  border-radius:8px;
+  font:inherit;
+  background:white;
+  color:var(--text);
+  width:100%;
+}
+.controls input { flex:2; min-width:180px; }
+.controls select { flex:1; min-width:150px; }
+button {
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  background:var(--sage);
+  color:white;
+  font:inherit;
+  cursor:pointer;
+}
+button:hover { background:var(--dark); }
+button.secondary { background:#d9aeb9; color:#382c30; }
+button.danger { background:#a75e5e; }
+.add-panel {
+  background:#f3e5e8;
+  padding:20px;
+  border-radius:14px;
+  margin-bottom:22px;
+}
+.add-panel h2 { margin-top:0; }
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+}
+.form-grid textarea {
+  min-height:85px;
+  grid-column:1/-1;
+}
+.form-actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
 .books {
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-  gap:16px;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:18px;
 }
 .book {
   background:white;
-  border-radius:15px;
-  padding:18px;
-  border:1px solid #e9e6df;
+  border-radius:14px;
+  padding:17px;
+  box-shadow:0 3px 12px #0000000d;
+  border-top:5px solid var(--pink);
   overflow-wrap:anywhere;
 }
-.book-cover {
-  height:175px;
-  background:var(--sage);
-  border-radius:10px;
-  display:grid;
-  place-items:center;
-  font-size:48px;
-  margin-bottom:12px;
-  overflow:hidden;
+.book h3 { margin:0 0 8px; color:var(--dark); }
+.book .author { margin:0 0 12px; color:#777; }
+.book .genre {
+  display:inline-block;
+  background:#e8eee5;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:.85rem;
 }
-.book-cover img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-.book h3 {
-  font-family:Georgia,serif;
-  margin:8px 0;
-}
-.code {
-  background:var(--cream);
-  padding:10px;
-  border-radius:8px;
+.book .code {
+  background:#f7f1e9;
+  padding:9px;
+  border-radius:7px;
+  margin:12px 0;
   font-family:monospace;
-  font-size:13px;
-  overflow-wrap:anywhere;
+}
+.book-actions {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
   margin-top:12px;
 }
+.book-actions button { font-size:.9rem; }
 .empty {
   text-align:center;
-  padding:25px 10px;
-  color:#879287;
+  padding:35px;
+  background:white;
+  border-radius:12px;
+  grid-column:1/-1;
 }
-.notice {
-  background:#f7edf1;
-  border-left:4px solid #c88da3;
-  padding:12px 15px;
-  border-radius:8px;
-  line-height:1.5;
-}
+.hidden { display:none; }
 footer {
   text-align:center;
-  padding:25px;
-  color:#879287;
-}
-@media(max-width:500px) {
-  header h1 {font-size:29px}
-  .stats {gap:6px}
-  .stat {padding:13px 4px}
-  .stat span {font-size:11px}
+  padding:22px;
+  color:#777;
 }
 </style>
 </head>
-
 <body>
+
 <header>
   <h1>📚 Book Vault</h1>
-  <p>A little home for wonderful books and reading adventures.</p>
+  <p>Your own little library, one book at a time.</p>
 </header>
 
-<main class="container">
+<main>
+  <section class="stats">
+    <div class="stat"><strong id="totalBooks">0</strong>Books</div>
+    <div class="stat"><strong id="totalGenres">0</strong>Genres</div>
+    <div class="stat"><strong id="totalCodes">0</strong>Book codes</div>
+  </section>
 
-<section class="stats">
-  <div class="stat">
-    <strong id="totalBooks">0</strong>
-    <span>Total books</span>
+  <div class="controls">
+    <input id="search" placeholder="Search title, author or book code..." aria-label="Search books">
+    <select id="genreFilter" aria-label="Filter by genre">
+      <option value="">All genres</option>
+    </select>
+    <button id="showFormButton" type="button">＋ Add a Book</button>
   </div>
-  <div class="stat">
-    <strong id="totalGenres">0</strong>
-    <span>Genres</span>
-  </div>
-  <div class="stat">
-    <strong id="totalCodes">0</strong>
-    <span>Unique codes</span>
-  </div>
-</section>
 
-<section class="card">
-  <h2>🔎 Find a book</h2>
+  <section id="addPanel" class="add-panel hidden">
+    <h2 id="formTitle">Add a new book</h2>
+    <form id="bookForm">
+      <div class="form-grid">
+        <input id="title" placeholder="Book title *" required>
+        <input id="author" placeholder="Author *" required>
+        <input id="genre" placeholder="Genre *" required>
+        <input id="chapters" type="number" min="0" placeholder="Number of chapters">
+        <input id="cover" type="url" placeholder="Cover image URL (optional)">
+        <textarea id="description" placeholder="A little description (optional)"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" id="saveButton">Save Book</button>
+        <button type="button" class="secondary" id="cancelButton">Cancel</button>
+      </div>
+    </form>
+  </section>
 
-  <label for="searchInput">Search the library</label>
-  <input id="searchInput" type="search"
-    placeholder="Search by title, author or book code...">
+  <section id="books" class="books"></section>
 
-  <label for="genreFilter">Filter by genre</label>
-  <select id="genreFilter">
-    <option value="">All genres</option>
-  </select>
-
-  <p id="resultCount" aria-live="polite"></p>
-</section>
-
-<section class="card">
-  <h2>📖 My Bookshelf</h2>
-  <div id="bookCollection" class="books"></div>
-
-  <p id="emptyMessage" class="empty" hidden>
-    Your bookshelf is waiting for its first book! 🌷
-  </p>
-
-  <p id="noResults" class="empty" hidden>
-    No books matched your search.
-  </p>
-</section>
-
-<section class="card">
-  <h2>🌷 About Book Vault</h2>
-  <p>Welcome to Book Vault! Browse the collection and look up each book using its unique Book Vault code.</p>
-  <p class="notice">
-    This is a public, read-only library. The collection is managed by its owner, so visitors cannot add, edit or remove books.
-  </p>
-</section>
-
+  <section class="add-panel" style="margin-top:25px">
+    <h2>My collection backup</h2>
+    <p>Download a copy of your books or restore a previous backup.</p>
+    <div class="form-actions">
+      <button type="button" id="exportButton">Download backup</button>
+      <button type="button" class="secondary" id="importButton">Restore backup</button>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+    </div>
+  </section>
 </main>
 
-<footer>
-  Made with love for your reading adventures 🌷
-</footer>
+<footer>Made with care · Book Vault</footer>
 
 <script>
+const STORAGE_KEY = "bookVaultCollection";
 
-/*
-  BOOK VAULT COLLECTION
+let books = [];
+let editingCode = null;
 
-  Add your books inside the BOOKS list below.
-  Give every book a different code.
-
-  Example:
-  {
-    code: "BV-000001",
-    title: "Example Book",
-    author: "Example Author",
-    genre: "Fantasy",
-    chapters: 20,
-    cover: "",
-    description: "A little description."
+function loadBooks() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    books = saved ? JSON.parse(saved) : [];
+    if (!Array.isArray(books)) books = [];
+  } catch (error) {
+    books = [];
+    alert("Your saved collection could not be read.");
   }
-*/
-
-const BOOKS = [
-
-  // Add your books here.
-
-];
-
-const $ = id => document.getElementById(id);
-
-function getGenres() {
-  return [...new Set(
-    BOOKS.map(book => String(book.genre || "").trim())
-      .filter(Boolean)
-  )].sort();
 }
 
-function setupGenreFilter() {
-  const select = $("genreFilter");
-
-  getGenres().forEach(genre => {
-    const option = document.createElement("option");
-    option.value = genre;
-    option.textContent = genre;
-    select.appendChild(option);
-  });
-}
-
-function updateStats() {
-  $("totalBooks").textContent = BOOKS.length;
-  $("totalGenres").textContent = getGenres().length;
-  $("totalCodes").textContent =
-    BOOKS.filter(book => book.code).length;
-}
-
-function copyCode(code) {
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(code)
-      .then(() => alert("Book code copied: " + code))
-      .catch(() => alert("Your book code is: " + code));
-  } else {
-    alert("Your book code is: " + code);
+function saveBooks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+    renderBooks();
+  } catch (error) {
+    alert("Your browser could not save the collection. Check your browser storage.");
   }
+}
+
+function makeCode() {
+  let code;
+  do {
+    code = "BV-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+  } while (books.some(book => book.code === code));
+  return code;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
 
 function renderBooks() {
-  const search = $("searchInput").value.trim().toLowerCase();
-  const genre = $("genreFilter").value;
+  const search = document.getElementById("search").value.toLowerCase();
+  const selectedGenre = document.getElementById("genreFilter").value;
 
-  const filtered = BOOKS.filter(book => {
-    const matchesSearch = [
-      book.title,
-      book.author,
-      book.code,
-      book.genre
-    ].some(value =>
-      String(value || "").toLowerCase().includes(search)
-    );
+  const genres = [...new Set(books.map(book => book.genre).filter(Boolean))];
+  const filter = document.getElementById("genreFilter");
+  const oldValue = filter.value;
 
-    return matchesSearch &&
-      (!genre || book.genre === genre);
+  filter.innerHTML = '<option value="">All genres</option>' +
+    genres.map(genre => `<option value="${escapeHTML(genre)}">${escapeHTML(genre)}</option>`).join("");
+
+  filter.value = genres.includes(oldValue) ? oldValue : "";
+
+  const filtered = books.filter(book => {
+    const matchesSearch = [book.title, book.author, book.code, book.genre]
+      .some(value => String(value || "").toLowerCase().includes(search));
+    const matchesGenre = !filter.value || book.genre === filter.value;
+    return matchesSearch && matchesGenre;
   });
 
-  const collection = $("bookCollection");
-  collection.replaceChildren();
+  document.getElementById("totalBooks").textContent = books.length;
+  document.getElementById("totalGenres").textContent = genres.length;
+  document.getElementById("totalCodes").textContent = books.length;
 
-  $("emptyMessage").hidden = BOOKS.length !== 0;
-  $("noResults").hidden =
-    BOOKS.length === 0 || filtered.length !== 0;
+  const container = document.getElementById("books");
 
-  $("resultCount").textContent =
-    `Showing ${filtered.length} of ${BOOKS.length} books`;
-
-  filtered.forEach(book => {
-    const card = document.createElement("article");
-    card.className = "book";
-
-    const cover = document.createElement("div");
-    cover.className = "book-cover";
-
-    if (book.cover) {
-      const img = document.createElement("img");
-      img.src = book.cover;
-      img.alt = "Cover of " + book.title;
-      img.loading = "lazy";
-
-      img.onerror = () => {
-        img.remove();
-        cover.textContent = "📖";
-      };
-
-      cover.appendChild(img);
-    } else {
-      cover.textContent = "📖";
-    }
-
-    const title = document.createElement("h3");
-    title.textContent = book.title || "Untitled";
-
-    const author = document.createElement("p");
-    author.textContent = "By " + (book.author || "Unknown");
-
-    const genreText = document.createElement("p");
-    genreText.textContent =
-      "Genre: " + (book.genre || "Not entered");
-
-    const chapters = document.createElement("p");
-    chapters.textContent =
-      "Chapters: " + (book.chapters || "Not entered");
-
-    const description = document.createElement("p");
-    description.textContent = book.description || "";
-
-    const code = document.createElement("div");
-    code.className = "code";
-    code.textContent = "Code: " + book.code;
-
-    const copy = document.createElement("button");
-    copy.type = "button";
-    copy.textContent = "Copy book code";
-    copy.addEventListener("click", () =>
-      copyCode(book.code)
-    );
-
-    card.append(
-      cover,
-      title,
-      author,
-      genreText,
-      chapters,
-      description,
-      code,
-      copy
-    );
-
-    collection.appendChild(card);
-  });
-}
-
-function checkBookData() {
-  const codes = BOOKS.map(book => book.code);
-
-  if (new Set(codes).size !== codes.length) {
-    console.warn("Warning: duplicate book codes found.");
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty">
+      <h2>Your bookshelf is waiting!</h2>
+      <p>No books found. Try another search or add your first book.</p>
+    </div>`;
+    return;
   }
 
-  BOOKS.forEach((book, index) => {
-    if (!book.code || !book.title || !book.author) {
-      console.warn(
-        `Book ${index + 1} is missing a code, title or author.`
-      );
-    }
-  });
+  container.innerHTML = filtered.map(book => `
+    <article class="book">
+      <h3>${escapeHTML(book.title)}</h3>
+      <p class="author">by ${escapeHTML(book.author)}</p>
+      <span class="genre">${escapeHTML(book.genre)}</span>
+      ${book.chapters !== "" && book.chapters != null
+        ? `<p>Chapters: ${escapeHTML(book.chapters)}</p>` : ""}
+      ${book.description
+        ? `<p>${escapeHTML(book.description)}</p>` : ""}
+      ${book.cover && /^https?:\/\//i.test(book.cover)
+        ? `<p><a href="${escapeHTML(book.cover)}" target="_blank" rel="noopener">View cover</a></p>` : ""}
+      <div class="code">Book code: <strong>${escapeHTML(book.code)}</strong></div>
+      <div class="book-actions">
+        <button type="button" onclick="copyCode('${escapeHTML(book.code)}')">Copy code</button>
+        <button type="button" class="secondary" onclick="editBook('${escapeHTML(book.code)}')">Edit</button>
+        <button type="button" class="danger" onclick="deleteBook('${escapeHTML(book.code)}')">Delete</button>
+      </div>
+    </article>
+  `).join("");
 }
 
-$("searchInput").addEventListener("input", renderBooks);
-$("genreFilter").addEventListener("change", renderBooks);
+function openForm() {
+  document.getElementById("addPanel").classList.remove("hidden");
+  document.getElementById("title").focus();
+}
 
-checkBookData();
-setupGenreFilter();
-updateStats();
+function closeForm() {
+  document.getElementById("addPanel").classList.add("hidden");
+  document.getElementById("bookForm").reset();
+  editingCode = null;
+  document.getElementById("formTitle").textContent = "Add a new book";
+  document.getElementById("saveButton").textContent = "Save Book";
+}
+
+document.getElementById("showFormButton").addEventListener("click", openForm);
+document.getElementById("cancelButton").addEventListener("click", closeForm);
+
+document.getElementById("bookForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const details = {
+    title: document.getElementById("title").value.trim(),
+    author: document.getElementById("author").value.trim(),
+    genre: document.getElementById("genre").value.trim(),
+    chapters: document.getElementById("chapters").value,
+    cover: document.getElementById("cover").value.trim(),
+    description: document.getElementById("description").value.trim()
+  };
+
+  if (!details.title || !details.author || !details.genre) {
+    alert("Please fill in the title, author and genre.");
+    return;
+  }
+
+  if (editingCode) {
+    const index = books.findIndex(book => book.code === editingCode);
+    if (index !== -1) books[index] = { ...books[index], ...details };
+  } else {
+    books.push({ ...details, code: makeCode() });
+  }
+
+  saveBooks();
+  closeForm();
+});
+
+function editBook(code) {
+  const book = books.find(item => item.code === code);
+  if (!book) return;
+
+  editingCode = code;
+  document.getElementById("title").value = book.title || "";
+  document.getElementById("author").value = book.author || "";
+  document.getElementById("genre").value = book.genre || "";
+  document.getElementById("chapters").value = book.chapters || "";
+  document.getElementById("cover").value = book.cover || "";
+  document.getElementById("description").value = book.description || "";
+
+  document.getElementById("formTitle").textContent = "Edit your book";
+  document.getElementById("saveButton").textContent = "Save Changes";
+  openForm();
+}
+
+function deleteBook(code) {
+  const book = books.find(item => item.code === code);
+  if (!book) return;
+
+  if (!confirm(`Are you sure you want to delete "${book.title}"?`)) return;
+
+  books = books.filter(item => item.code !== code);
+  saveBooks();
+}
+
+async function copyCode(code) {
+  try {
+    await navigator.clipboard.writeText(code);
+    alert("Book code copied: " + code);
+  } catch (error) {
+    alert("Your book code is " + code);
+  }
+}
+
+document.getElementById("search").addEventListener("input", renderBooks);
+document.getElementById("genreFilter").addEventListener("change", renderBooks);
+
+document.getElementById("exportButton").addEventListener("click", () => {
+  const file = new Blob([JSON.stringify(books, null, 2)], {
+    type:"application/json"
+  });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "book-vault-backup.json";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("importButton").addEventListener("click", () => {
+  document.getElementById("importFile").click();
+});
+
+document.getElementById("importFile").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    const imported = JSON.parse(await file.text());
+
+    if (!Array.isArray(imported) ||
+        !imported.every(book => book.title && book.author && book.genre && book.code)) {
+      throw new Error("Invalid backup");
+    }
+
+    if (!confirm("Restore this backup? It will replace your current collection.")) return;
+
+    books = imported;
+    saveBooks();
+    alert("Your collection has been restored!");
+  } catch (error) {
+    alert("That backup file could not be opened.");
+  } finally {
+    event.target.value = "";
+  }
+});
+
+loadBooks();
 renderBooks();
-
 </script>
 </body>
 </html>
